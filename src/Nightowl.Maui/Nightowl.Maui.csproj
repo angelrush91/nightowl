@@ -49,7 +49,7 @@
     </PropertyGroup>
 
     <PropertyGroup Condition="$(TargetFramework.Contains('-android')) and '$(Configuration)' == 'Release'">
-        <AndroidPackageFormat>apk</AndroidPackageFormat>
+        <AndroidPackageFormat Condition="'$(AndroidPackageFormat)' == ''">apk</AndroidPackageFormat>
         <AndroidKeyStore>true</AndroidKeyStore>
         <AndroidSigningKeyStore>$(MSBuildThisFileDirectory)..\..\nightowl.keystore</AndroidSigningKeyStore>
         <AndroidSigningKeyAlias>nightowl</AndroidSigningKeyAlias>
